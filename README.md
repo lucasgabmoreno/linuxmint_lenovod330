@@ -43,7 +43,7 @@ Internal storage:
 
 1. Start Linux Mint, if black screen, reboot again and again until screen works.
 2. Run `mintupate` and upgrade all software
-3. If the fix I submitted in [issue #13225](https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/13225) has already been applied upstream, simply update your kernel. Otherwise, please install the patched kernel:
+3. If the fix I submitted in [issue #13225](https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/13225) has already been applied upstream, simply update your kernel. Otherwise, please install the [patched kernel](https://github.com/lucasgabmoreno/linuxmint_lenovod330/releases):
 ```
 d=$(mktemp -d) && chmod 755 "$d" && cd "$d" && \
 curl -fsSL https://api.github.com/repos/lucasgabmoreno/linuxmint_lenovod330/releases/latest \
