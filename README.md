@@ -84,7 +84,7 @@ sudo udevadm trigger -v -p DEVNAME=/dev/iio:device0
 sudo service iio-sensor-proxy restart
 
 echo "==> Setting up the touchpad toggle shortcut..."
-gsettings set org.cinnamon.desktop.keybindings.media-keys touchpad-toggle "['XF86TouchpadToggle', '<Primary><Super>0xca']"
+gsettings set org.cinnamon.desktop.keybindings.media-keys touchpad-toggle "['XF86TouchpadToggle', '<Primary><Super>XF86TouchpadToggle', '<Primary><Super>0xca']"
 
 echo "==> Hiding ACPI warnings at boot..."
 sudo sed -i.bak 's|^[[:space:]]*GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 fbcon=nodefer video=efifb:nobgrt"|' /etc/default/grub.d/50_lmde.cfg && sudo update-grub
