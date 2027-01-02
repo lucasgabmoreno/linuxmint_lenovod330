@@ -49,7 +49,12 @@ d=$(mktemp -d) && chmod 755 "$d" && cd "$d" && \
 curl -fsSL https://api.github.com/repos/lucasgabmoreno/linuxmint_lenovod330/releases/latest \
 | grep -oP '"browser_download_url":\s*"\K[^"]+\.deb(?=")' \
 | wget -i - && \
-sudo apt install ./*.deb
+sudo apt install ./*.deb && \
+k=$(for f in ./linux-image-*.deb; do dpkg-deb -c "$f"; done | grep -oP '/boot/vmlinuz-\S+' | head -n1) && \
+[ -n "$k" ] && [ -f "$k" ] && \
+sudo mkdir -p /etc/default/grub.d && \
+printf 'GRUB_DEFAULT=0\nGRUB_TOP_LEVEL="%s"\n' "$k" | sudo tee /etc/default/grub.d/99-d330.cfg && \
+sudo update-grub
 ```
 
 3. Run Terminal and apply some fixes:
